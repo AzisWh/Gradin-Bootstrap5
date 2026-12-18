@@ -1,0 +1,1038 @@
+/* ==========================================================================
+   HYDROVA Design Tokens & Bootstrap 5 Theme Overrides
+   ========================================================================== */
+:root {
+  --hydrova-primary: #142D2B;
+  --hydrova-secondary: #45665A;
+  --hydrova-sage: #A7B89A;
+  --hydrova-cream: #E8E2D3;
+  --hydrova-off-white: #F8F7F2;
+  --hydrova-white: #FFFFFF;
+  --hydrova-text-primary: #252B28;
+  --hydrova-text-muted: #737C74;
+  --hydrova-text-muted-aa: #545E56;
+  --hydrova-border: #E5E5DF;
+
+  --font-display: "Playfair Display", Georgia, "Times New Roman", serif;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+  /* Override Bootstrap 5 core custom properties to prevent default blue leaks */
+  --bs-primary: #142D2B;
+  --bs-primary-rgb: 20, 45, 43;
+  --bs-secondary: #45665A;
+  --bs-secondary-rgb: 69, 102, 90;
+  --bs-body-bg: #F8F7F2;
+  --bs-body-color: #252B28;
+  --bs-secondary-color: #545E56;
+  --bs-heading-color: #142D2B;
+  --bs-border-color: #E5E5DF;
+  --bs-link-color: #142D2B;
+  --bs-link-hover-color: #45665A;
+  --bs-body-font-family: var(--font-sans);
+  --bs-focus-ring-color: rgba(69, 102, 90, 0.35);
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 72px;
+  background-color: var(--hydrova-off-white);
+  color: var(--hydrova-text-primary);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+@media (min-width: 576px) {
+  html {
+    scroll-padding-top: 84px;
+  }
+}
+
+@media (min-width: 992px) {
+  html {
+    scroll-padding-top: 92px;
+  }
+}
+
+body {
+  background-color: var(--hydrova-off-white);
+  color: var(--hydrova-text-primary);
+  overflow-x: clip;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+a[href],
+button:not(:disabled) {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+:focus-visible {
+  outline: 2px solid var(--hydrova-secondary);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Skip Link */
+.skip-link {
+  position: fixed;
+  top: 16px;
+  left: 16px;
+  z-index: 1090;
+  padding: 10px 20px;
+  border-radius: 9999px;
+  background-color: var(--hydrova-primary);
+  color: var(--hydrova-off-white);
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+  color: var(--hydrova-off-white);
+}
+
+/* Container Rhythm (1200px max width per spec) */
+.hydrova-container {
+  width: 100%;
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: 20px;
+}
+
+@media (min-width: 576px) {
+  .hydrova-container {
+    padding-inline: 32px;
+  }
+}
+
+@media (min-width: 992px) {
+  .hydrova-container {
+    padding-inline: 40px;
+  }
+}
+
+/* ==========================================================================
+   SECTION 01: STICKY HEADER & OVERLAY MOBILE DROPDOWN
+   ========================================================================== */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 1030;
+  background-color: rgba(248, 247, 242, 0.95);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--hydrova-border);
+  transition: box-shadow 200ms ease;
+}
+
+.site-header.is-scrolled {
+  box-shadow: 0 8px 24px -12px rgba(20, 45, 43, 0.18);
+}
+
+.header-bar {
+  height: 64px;
+}
+
+@media (min-width: 576px) {
+  .header-bar {
+    height: 76px;
+  }
+}
+
+@media (min-width: 992px) {
+  .header-bar {
+    height: 84px;
+  }
+}
+
+.brand-link {
+  min-height: 44px;
+  color: var(--hydrova-primary);
+  transition: opacity 150ms ease;
+}
+
+.brand-link:hover {
+  color: var(--hydrova-primary);
+  opacity: 0.8;
+}
+
+.brand-wordmark {
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  line-height: 1;
+}
+
+@media (min-width: 576px) {
+  .brand-wordmark {
+    font-size: 22px;
+  }
+}
+
+.nav-list {
+  gap: 20px;
+}
+
+@media (min-width: 768px) {
+  .nav-list {
+    gap: 28px;
+  }
+}
+
+@media (min-width: 992px) {
+  .nav-list {
+    gap: 36px;
+  }
+}
+
+.site-nav-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  color: var(--hydrova-text-primary);
+  text-decoration: none;
+  transition: color 150ms ease;
+}
+
+@media (min-width: 992px) {
+  .site-nav-link {
+    font-size: 14px;
+  }
+}
+
+.site-nav-link:hover {
+  color: var(--hydrova-secondary);
+}
+
+.site-nav-btn {
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.mobile-toggle-btn {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--hydrova-border);
+  border-radius: 8px;
+  background-color: var(--hydrova-white);
+  color: var(--hydrova-primary);
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+.mobile-toggle-btn:hover {
+  border-color: var(--hydrova-secondary);
+  background-color: rgba(232, 226, 211, 0.5);
+}
+
+.mobile-toggle-btn:active {
+  background-color: var(--hydrova-cream);
+}
+
+.mobile-nav-dropdown {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  z-index: 1030;
+  background-color: var(--hydrova-white);
+  border-bottom: 1px solid var(--hydrova-border);
+  padding: 8px 20px;
+  box-shadow: 0 16px 32px -12px rgba(20, 45, 43, 0.18);
+}
+
+.mobile-nav-dropdown li + li {
+  border-top: 1px solid var(--hydrova-border);
+}
+
+.mobile-nav-item {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 48px;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--hydrova-text-primary);
+  text-decoration: none;
+  transition: color 150ms ease;
+}
+
+.mobile-nav-item:hover {
+  color: var(--hydrova-secondary);
+}
+
+.mobile-nav-btn {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  text-align: left;
+}
+
+/* ==========================================================================
+   SHARED TYPOGRAPHY & BUTTONS
+   ========================================================================== */
+.eyebrow-label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--hydrova-secondary);
+}
+
+@media (min-width: 576px) {
+  .eyebrow-label {
+    font-size: 12px;
+  }
+}
+
+.section-intro {
+  max-width: 580px;
+}
+
+.section-heading {
+  font-size: 30px;
+  font-weight: 600;
+  line-height: 1.16;
+  letter-spacing: -0.015em;
+  color: var(--hydrova-primary);
+}
+
+@media (min-width: 576px) {
+  .section-heading {
+    font-size: 36px;
+  }
+}
+
+@media (min-width: 992px) {
+  .section-heading {
+    font-size: 42px;
+  }
+}
+
+.section-description {
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--hydrova-text-muted-aa);
+}
+
+@media (min-width: 576px) {
+  .section-description {
+    font-size: 16px;
+  }
+}
+
+@media (min-width: 992px) {
+  .section-description {
+    font-size: 17px;
+  }
+}
+
+.btn-hydrova-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 12px 28px;
+  border: 1px solid var(--hydrova-primary);
+  background-color: var(--hydrova-primary);
+  color: var(--hydrova-off-white);
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+
+@media (min-width: 576px) {
+  .btn-hydrova-primary {
+    font-size: 15px;
+  }
+}
+
+.btn-hydrova-primary:hover,
+.btn-hydrova-primary:focus-visible {
+  background-color: var(--hydrova-secondary);
+  border-color: var(--hydrova-secondary);
+  color: var(--hydrova-off-white);
+}
+
+.btn-hydrova-primary:active {
+  background-color: var(--hydrova-primary) !important;
+  border-color: var(--hydrova-primary) !important;
+  color: var(--hydrova-off-white) !important;
+}
+
+.btn-hydrova-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 10px 24px;
+  border: 1px solid rgba(20, 45, 43, 0.25);
+  background-color: var(--hydrova-white);
+  color: var(--hydrova-primary);
+  font-size: 14px;
+  font-weight: 500;
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+.btn-hydrova-outline:hover {
+  border-color: var(--hydrova-primary);
+  background-color: rgba(232, 226, 211, 0.5);
+  color: var(--hydrova-primary);
+}
+
+/* ==========================================================================
+   SECTION 02: HERO
+   ========================================================================== */
+.hero-section {
+  padding-top: 32px;
+  padding-bottom: 48px;
+  background-color: var(--hydrova-off-white);
+}
+
+@media (min-width: 576px) {
+  .hero-section {
+    padding-top: 48px;
+    padding-bottom: 64px;
+  }
+}
+
+@media (min-width: 992px) {
+  .hero-section {
+    padding-top: 64px;
+    padding-bottom: 80px;
+  }
+}
+
+.hero-heading {
+  font-size: 40px;
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  color: var(--hydrova-primary);
+}
+
+@media (min-width: 576px) {
+  .hero-heading {
+    font-size: 52px;
+  }
+}
+
+@media (min-width: 992px) {
+  .hero-heading {
+    font-size: 64px;
+  }
+}
+
+.hero-description {
+  max-width: 44ch;
+  font-size: 15px;
+  line-height: 1.68;
+  color: var(--hydrova-text-muted-aa);
+}
+
+@media (min-width: 576px) {
+  .hero-description {
+    font-size: 16px;
+  }
+}
+
+@media (min-width: 992px) {
+  .hero-description {
+    font-size: 17px;
+  }
+}
+
+.hero-media-frame {
+  overflow: hidden;
+  border: 1px solid var(--hydrova-border);
+  border-radius: 16px;
+  background-color: rgba(232, 226, 211, 0.4);
+}
+
+@media (min-width: 992px) {
+  .hero-media-frame {
+    border-radius: 20px;
+  }
+}
+
+.hero-media-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+/* ==========================================================================
+   SECTION 03: PRODUCT FEATURES
+   ========================================================================== */
+.features-section {
+  padding-block: 40px;
+  background-color: var(--hydrova-off-white);
+  border-color: var(--hydrova-border) !important;
+}
+
+@media (min-width: 576px) {
+  .features-section {
+    padding-block: 56px;
+  }
+}
+
+@media (min-width: 992px) {
+  .features-section {
+    padding-block: 80px;
+  }
+}
+
+.feature-card {
+  overflow: hidden;
+  border: 1px solid var(--hydrova-border);
+  border-radius: 14px;
+  background-color: var(--hydrova-white);
+  scroll-margin-top: 24px;
+}
+
+.feature-card-media {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background-color: rgba(232, 226, 211, 0.35);
+  flex-shrink: 0;
+}
+
+.feature-card-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.feature-card-body {
+  padding: 16px;
+}
+
+@media (min-width: 576px) {
+  .feature-card-body {
+    padding: 20px;
+  }
+}
+
+@media (min-width: 992px) {
+  .feature-card-body {
+    padding: 24px;
+  }
+}
+
+/* Alternating horizontal card composition on wide phones (480px-575px) */
+@media (min-width: 480px) and (max-width: 575.98px) {
+  .feature-card {
+    flex-direction: row;
+  }
+
+  .feature-card--reverse {
+    flex-direction: row-reverse;
+  }
+
+  .feature-card-media {
+    width: 44%;
+    aspect-ratio: auto;
+  }
+
+  .feature-card-body {
+    justify-content: center;
+  }
+}
+
+.feature-index {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: var(--hydrova-secondary);
+}
+
+.feature-card-title {
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--hydrova-primary);
+}
+
+@media (min-width: 576px) {
+  .feature-card-title {
+    font-size: 19px;
+  }
+}
+
+@media (min-width: 992px) {
+  .feature-card-title {
+    font-size: 20px;
+  }
+}
+
+.feature-card-text {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--hydrova-text-muted-aa);
+}
+
+@media (min-width: 576px) {
+  .feature-card-text {
+    font-size: 15px;
+  }
+}
+
+/* ==========================================================================
+   SECTION 04: AWARDS & RECOGNITION
+   ========================================================================== */
+.awards-section {
+  padding-block: 40px;
+  background-color: var(--hydrova-cream);
+  border-color: var(--hydrova-border) !important;
+}
+
+@media (min-width: 576px) {
+  .awards-section {
+    padding-block: 56px;
+  }
+}
+
+@media (min-width: 992px) {
+  .awards-section {
+    padding-block: 80px;
+  }
+}
+
+.award-card {
+  border: 1px solid var(--hydrova-border);
+  border-radius: 16px;
+  background-color: var(--hydrova-white);
+  padding: 20px;
+}
+
+@media (min-width: 576px) {
+  .award-card {
+    padding: 24px;
+  }
+}
+
+.award-media-frame {
+  width: 100%;
+  overflow: hidden;
+  border-radius: 10px;
+  background-color: var(--hydrova-off-white);
+}
+
+.award-card-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+}
+
+.award-card-title {
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--hydrova-primary);
+}
+
+@media (min-width: 576px) {
+  .award-card-title {
+    font-size: 20px;
+  }
+}
+
+.award-card-period {
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: var(--hydrova-secondary);
+}
+
+.awards-note {
+  font-size: 12px;
+  color: var(--hydrova-text-muted-aa);
+}
+
+/* ==========================================================================
+   SECTION 05: MARKETPLACE AVAILABILITY
+   ========================================================================== */
+.marketplace-section {
+  padding-block: 40px;
+  background-color: var(--hydrova-off-white);
+}
+
+@media (min-width: 576px) {
+  .marketplace-section {
+    padding-block: 56px;
+  }
+}
+
+@media (min-width: 992px) {
+  .marketplace-section {
+    padding-block: 80px;
+  }
+}
+
+.marketplace-panel {
+  border: 1px solid var(--hydrova-border);
+  border-radius: 16px;
+  background-color: var(--hydrova-white);
+  padding: 40px 20px;
+}
+
+@media (min-width: 576px) {
+  .marketplace-panel {
+    padding: 56px 40px;
+  }
+}
+
+@media (min-width: 992px) {
+  .marketplace-panel {
+    padding: 64px 56px;
+  }
+}
+
+.marketplace-panel .section-description {
+  max-width: 46ch;
+}
+
+.marketplace-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.marketplace-btn-last {
+  grid-column: span 2;
+}
+
+@media (min-width: 576px) {
+  .marketplace-grid {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+  }
+
+  .marketplace-btn-last {
+    grid-column: auto;
+  }
+}
+
+@media (min-width: 992px) {
+  .marketplace-grid {
+    flex-wrap: nowrap;
+  }
+}
+
+.btn-hydrova-marketplace {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 12px 24px;
+  border: 1px solid rgba(20, 45, 43, 0.2);
+  background-color: var(--hydrova-off-white);
+  color: var(--hydrova-primary);
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+
+@media (min-width: 576px) {
+  .btn-hydrova-marketplace {
+    min-width: 148px;
+  }
+}
+
+@media (min-width: 992px) {
+  .btn-hydrova-marketplace {
+    min-width: 156px;
+  }
+}
+
+.btn-hydrova-marketplace:hover,
+.btn-hydrova-marketplace:focus-visible {
+  border-color: var(--hydrova-primary);
+  background-color: var(--hydrova-primary);
+  color: var(--hydrova-off-white);
+}
+
+.btn-hydrova-marketplace:active {
+  border-color: var(--hydrova-secondary) !important;
+  background-color: var(--hydrova-secondary) !important;
+  color: var(--hydrova-off-white) !important;
+}
+
+/* ==========================================================================
+   SECTION 06: FOOTER
+   ========================================================================== */
+.site-footer {
+  background-color: var(--hydrova-primary);
+  color: var(--hydrova-off-white);
+  padding-top: 48px;
+  padding-bottom: 32px;
+}
+
+@media (min-width: 576px) {
+  .site-footer {
+    padding-top: 56px;
+    padding-bottom: 40px;
+  }
+}
+
+@media (min-width: 992px) {
+  .site-footer {
+    padding-top: 64px;
+    padding-bottom: 40px;
+  }
+}
+
+.site-footer :focus-visible {
+  outline-color: var(--hydrova-cream);
+}
+
+.footer-brand-link {
+  min-height: 44px;
+  color: var(--hydrova-off-white);
+  transition: opacity 150ms ease;
+}
+
+.footer-brand-link:hover {
+  color: var(--hydrova-off-white);
+  opacity: 0.85;
+}
+
+.footer-brand-desc {
+  max-width: 34ch;
+  font-size: 14px;
+  line-height: 1.68;
+  color: rgba(232, 226, 211, 0.92);
+}
+
+.footer-social-btn {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid rgba(167, 184, 154, 0.35);
+  background-color: transparent;
+  color: var(--hydrova-cream);
+  transition: border-color 150ms ease, background-color 150ms ease;
+}
+
+.footer-social-btn:hover {
+  border-color: var(--hydrova-cream);
+  background-color: rgba(69, 102, 90, 0.45);
+}
+
+.footer-col-heading {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--hydrova-sage);
+}
+
+.footer-contact-label {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--hydrova-sage);
+}
+
+.footer-contact-value {
+  font-size: 14px;
+  line-height: 1.55;
+  color: rgba(232, 226, 211, 0.95);
+}
+
+.footer-inline-link,
+.footer-inline-btn {
+  color: rgba(232, 226, 211, 0.95);
+  text-decoration: none;
+  transition: color 150ms ease;
+}
+
+.footer-inline-btn {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  text-align: left;
+}
+
+.footer-inline-link:hover,
+.footer-inline-btn:hover {
+  color: var(--hydrova-off-white);
+}
+
+.footer-link-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.footer-nav-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  font-size: 14px;
+  color: rgba(232, 226, 211, 0.9);
+  text-decoration: none;
+  transition: color 150ms ease;
+}
+
+.footer-nav-link:hover {
+  color: var(--hydrova-off-white);
+}
+
+.footer-nav-btn {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  text-align: left;
+}
+
+.footer-bottom {
+  border-top: 1px solid rgba(167, 184, 154, 0.25);
+}
+
+.footer-copyright {
+  font-size: 13px;
+  color: rgba(232, 226, 211, 0.92);
+}
+
+.footer-disclaimer {
+  font-size: 12px;
+  color: var(--hydrova-sage);
+}
+
+/* ==========================================================================
+   MODAL STYLING (BOOTSTRAP 5 OVERRIDES)
+   ========================================================================== */
+.modal-backdrop.show {
+  background-color: var(--hydrova-primary);
+  opacity: 0.55;
+}
+
+.hydrova-modal-content {
+  padding: 24px;
+  border: 1px solid var(--hydrova-border);
+  border-radius: 16px;
+  background-color: var(--hydrova-off-white);
+  color: var(--hydrova-text-primary);
+}
+
+@media (min-width: 576px) {
+  .hydrova-modal-content {
+    padding: 32px;
+  }
+}
+
+.hydrova-modal-title {
+  font-size: 26px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--hydrova-primary);
+}
+
+@media (min-width: 576px) {
+  .hydrova-modal-title {
+    font-size: 30px;
+  }
+}
+
+.modal-close-btn {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--hydrova-border);
+  border-radius: 8px;
+  background-color: var(--hydrova-white);
+  color: var(--hydrova-primary);
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+.modal-close-btn:hover {
+  border-color: var(--hydrova-secondary);
+  background-color: rgba(232, 226, 211, 0.6);
+}
+
+.hydrova-modal-desc {
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--hydrova-text-muted-aa);
+}
+
+.hydrova-modal-details {
+  padding: 16px;
+  border: 1px solid var(--hydrova-border);
+  border-radius: 12px;
+  background-color: var(--hydrova-white);
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--hydrova-text-primary);
+}
+
+.hydrova-modal-details li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.hydrova-modal-details li + li {
+  margin-top: 8px;
+}
+
+.hydrova-modal-dot {
+  width: 6px;
+  height: 6px;
+  margin-top: 8px;
+  border-radius: 9999px;
+  background-color: var(--hydrova-secondary);
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   AOS REFINEMENT & REDUCED MOTION
+   ========================================================================== */
+html [data-aos="fade-up"]:not(.aos-animate) {
+  transform: translate3d(0, 28px, 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  [data-aos] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
